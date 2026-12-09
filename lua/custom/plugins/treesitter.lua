@@ -37,7 +37,13 @@ return { -- Highlight, edit, and navigate code
   
   vim.api.nvim_create_autocmd('FileType', {
     callback = function(args)
-      pcall(vim.treesitter.start, args.buf)
+      if pcall(vim.treesitter.start, args.buf) then
+        -- Fold by treesitter nodes only when a parser is available, otherwise fall back to manual
+        vim.wo[0][0].foldmethod = 'expr'
+        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      else
+        vim.wo[0][0].foldmethod = 'manual'
+      end
     end,
   })
   end,

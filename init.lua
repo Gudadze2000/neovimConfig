@@ -33,6 +33,5 @@ require('lazy').setup {
   require 'custom.plugins.lualine',
   require 'custom.plugins.mini_nvim',
   require 'custom.plugins.markdown',
-  require 'custom.plugins.smear_cursor',
   require 'custom.plugins.git_conflicts'
 }
