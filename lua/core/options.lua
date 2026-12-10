@@ -51,9 +51,4 @@ vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 vim.o.inccommand = 'split'
 vim.o.confirm = true
-vim.o.foldmethod = 'expr' -- Fold using an expression (set per-buffer to treesitter below) (default: 'manual')
-vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- Treesitter-based folds: functions, classes, blocks (default: '0')
 vim.o.foldlevelstart = 99 -- Open files with all folds open (default: -1)
-vim.o.foldtext = '' -- Show the first line of the fold with syntax highlighting (default: 'foldtext()')
-vim.o.foldcolumn = '1' -- Gutter column with clickable fold arrows, like PyCharm (default: '0')
-vim.opt.fillchars = { fold = ' ', foldopen = '▾', foldclose = '▸' } -- Fold icons in the fill area
